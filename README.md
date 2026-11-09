@@ -42,6 +42,8 @@ ruff check .
 | `STATE.md` | Estado, decisiones y siguiente paso |
 | `render.yaml` | Configuración del despliegue en Render |
 
+aplicación publicada https://plataforma-ludica-tgcf.onrender.com/
+
 ## Licencia
 
 MIT. Consulte el archivo LICENSE.
