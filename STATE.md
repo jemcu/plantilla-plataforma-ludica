@@ -10,8 +10,9 @@ Plantilla creada y desplegada. Página de inicio, /salud y /docs en funcionamien
 
 | Fecha | Decisión | Motivo |
 | --- | --- | --- |
-|  |  |  |
+| AAAA-MM-DD | Usar la plantilla del curso con FastAPI | Es el stack definido para el
+proyecto|
 
 ## Siguiente paso
 
-(complete)
+Agregar el endpoint /api/version con su prueba.
