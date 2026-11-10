@@ -22,7 +22,7 @@ class DatosProyecto(BaseModel):
 @router.get("/salud", response_model=Salud, tags=["Sistema"])
 def salud():
     """Indica si la aplicación está en funcionamiento."""
-    return Salud(estado="ok")
+    return Salud(estado="Funcionando")
 
 
 @router.get("/api/proyecto", response_model=DatosProyecto, tags=["Proyecto"])
@@ -34,3 +34,9 @@ def datos_proyecto():
         mecanica=proyecto.MECANICA,
         version=proyecto.VERSION,
     )
+
+
+@router.get("/api/version", tags=["Sistema"])
+def version():
+    """Devuelve la versión de la aplicación."""
+    return {"version": proyecto.VERSION}

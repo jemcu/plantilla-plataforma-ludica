@@ -16,16 +16,22 @@ def test_inicio_muestra_los_datos_del_proyecto():
     assert proyecto.MECANICA in respuesta.text
 
 
-def test_salud_responde_ok():
+def test_salud_responde_funcionando():
     respuesta = cliente.get("/salud")
     assert respuesta.status_code == 200
-    assert respuesta.json() == {"estado": "ok"}
+    assert respuesta.json() == {"estado": "Funcionando"}
 
 
 def test_api_devuelve_los_datos_del_proyecto():
     respuesta = cliente.get("/api/proyecto")
     assert respuesta.status_code == 200
     assert respuesta.json()["aprendiz"] == proyecto.APRENDIZ
+
+
+def test_api_devuelve_la_version():
+    respuesta = cliente.get("/api/version")
+    assert respuesta.status_code == 200
+    assert respuesta.json() == {"version": proyecto.VERSION}
 
 
 def test_documentacion_disponible():
