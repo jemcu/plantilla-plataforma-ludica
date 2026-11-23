@@ -13,6 +13,8 @@ Me comprometo a cumplir las siguientes reglas durante el desarrollo de este proy
 | --- | --- |
 | (complete) | (complete) |
 
-**Nombre:** (Gemima Beatriz Cerpa Urango)
+**Nombre:** (Nombre y apellido)
 
 **Fecha:** (complete)
+
+**Firma:** (complete)
