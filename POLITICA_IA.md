@@ -13,6 +13,10 @@ Me comprometo a cumplir las siguientes reglas durante el desarrollo de este proy
 | --- | --- |
 | (complete) | (complete) |
 
+## Aceptación
+Leí esta política y la acepto. Respondo por todo lo que entrego, lo haya escrito o no
+la IA.
+
 **Nombre:** (Nombre y apellido)
 
 **Fecha:** (complete)
