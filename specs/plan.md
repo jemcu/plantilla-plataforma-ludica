@@ -12,40 +12,6 @@ erDiagram
     ACTIVIDAD ||--o{ PREGUNTA : contiene
     NINO ||--o{ INTENTO : realiza
     ACTIVIDAD ||--o{ INTENTO : recibe
-
-    CLASE {
-        int id
-        str nombre
-        str codigo
-    }
-    NINO {
-        int id
-        str alias
-        str avatar
-        int clase_id
-    }
-    ACTIVIDAD {
-        int id
-        str titulo
-        str descripcion
-        int orden
-    }
-    PREGUNTA {
-        int id
-        str enunciado
-        str opciones
-        str respuesta_correcta
-        int actividad_id
-    }
-    INTENTO {
-        int id
-        int nino_id
-        int actividad_id
-        int aciertos
-        int total
-        int duracion_segundos
-        datetime fecha
-    }
 ```
 
 ## Contrato de API
