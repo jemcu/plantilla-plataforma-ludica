@@ -8,13 +8,21 @@ Capas: rutas, servicios, modelos y plantillas.
 
 ```mermaid
 erDiagram
+    CLASE ||--o{ NINO : tiene
+    ACTIVIDAD ||--o{ PREGUNTA : contiene
+    NINO ||--o{ INTENTO : realiza
+    ACTIVIDAD ||--o{ INTENTO : recibe
 ```
 
 ## Contrato de API
 
 | Método | Ruta | Descripción | Respuesta |
 | --- | --- | --- | --- |
-| GET | /salud | Estado del servicio | 200 |
+| GET | /api/actividades | Lista actividades | 200 |
+| POST | /api/actividades | Crea una actividad | 201 |
+| GET | /api/actividades/{id} | Consulta una actividad | 200 o 404 |
+| PUT | /api/actividades/{id} | Actualiza una actividad | 200 o 404 |
+| DELETE | /api/actividades/{id} | Elimina una actividad | 204 o 404 |
 
 ## Decisiones
 
