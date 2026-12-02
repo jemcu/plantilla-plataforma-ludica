@@ -70,4 +70,4 @@ desarrollador.
 
 ## Lecciones aprendidas
 
-Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el error.
+Especificar y analizar antes de programar, cuidar el modelo de datos como base del sistema, dirigir y auditar al agente correctamente y pensar en el ciclo de vida y el despliegue real. 
