@@ -26,11 +26,11 @@ Plataforma web lúdica de cursos para niños. Roles: docente y niño (el niño e
 
 ## Estructura
 
-- `app/main.py`: punto de entrada; monta `/static`, incluye routers `paginas` y `api`
+- `app/main.py`: punto de entrada; monta `/static`, incluye los routers de páginas, API, actividades, juego, niños y docente
 - `app/proyecto.py`: fuente única de identidad del proyecto
 - `app/rutas/`: reciben la petición y llaman a los servicios; sin regla de negocio
-- `app/servicios/`: regla de negocio, con pruebas propias (plantilla vacía)
-- `app/modelos/`: tablas de SQLModel (plantilla vacía)
+- `app/servicios/`: reglas de negocio, incluida la mecánica y el reporte de progreso
+- `app/modelos/`: tablas de SQLModel
 - `app/templates/` y `app/static/`: interfaz y PWA
 - `tests/`: pruebas (pythonpath `.`); `tests/aceptacion/`: criterios de `specs/spec.md`, archivos `test_<historia>.py`
 - `specs/`: especificación, plan, flujo, tareas y ADR en `specs/adr/`
@@ -56,7 +56,8 @@ Plataforma web lúdica de cursos para niños. Roles: docente y niño (el niño e
 - Render usa `autoDeployTrigger: checksPass`; el CI (Ruff, pytest y arranque en `/salud`) debe pasar.
 - `entregar.py` extrae la sección `## Lecciones aprendidas` de este archivo para el PDF: mantener ese encabezado.
 - `app/proyecto.py` se importa al arrancar; valores inválidos rompen la app y las pruebas.
-- Aún no hay autenticación ni sesiones implementadas (plantilla).
+- Las páginas de niño y docente usan sesiones; protege `/api/reporte` con `docente_actual` y redirige las páginas HTML del docente si no hay sesión válida.
+- La aplicación inicializa el docente solo si `DOCENTE_CONTRASENA` está definida; no guardar esa clave en archivos versionados.
 
 ## Qué no hacer
 
@@ -70,4 +71,9 @@ desarrollador.
 
 ## Lecciones aprendidas
 
-Especificar y analizar antes de programar, cuidar el modelo de datos como base del sistema, dirigir y auditar al agente correctamente y pensar en el ciclo de vida y el despliegue real. 
+Especificar y analizar antes de programar, cuidar el modelo de datos como base del sistema,
+dirigir y auditar al agente correctamente y pensar en el ciclo de vida y el despliegue real.
+Las consultas de reportes deben incluir a quienes no tienen intentos, contar actividades sin
+duplicarlas y mantenerse detrás de la autorización del docente.
+Los campos `datetime` se declaran con `sa_column=Column(DateTime)` y se guardan en hora de
+Colombia, porque SQLModel rechaza fechas sin zona horaria en otras columnas.
