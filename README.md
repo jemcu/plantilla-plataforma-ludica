@@ -3,8 +3,8 @@
 Prototipo de una plataforma web lúdica de cursos para niños, desarrollado con FastAPI.
 
 - **Aprendiz:** Gemima Beatriz Cerpa Urango
-- **Curso y mecánica:** (Lógica y Programación )
-- **Aplicación publicada:** (complete con la URL de Render)
+- **Curso y mecánica:** Lógica y Programación 
+- **Aplicación publicada:** https://plataforma-ludica-tgcf.onrender.com/
 
 ## Ejecutar en su equipo
 
