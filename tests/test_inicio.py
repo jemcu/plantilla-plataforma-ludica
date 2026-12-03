@@ -38,6 +38,13 @@ def test_boton_instalar_esta_disponible_desde_el_inicio():
     assert 'id="ayuda-instalacion"' in respuesta.text
 
 
+def test_inicio_tiene_un_enlace_directo_para_jugar():
+    respuesta = cliente.get("/")
+
+    assert 'id="enlace-jugar"' in respuesta.text
+    assert 'href="/entrar/LOG123"' in respuesta.text
+
+
 def test_salud_responde_funcionando():
     respuesta = cliente.get("/salud")
     assert respuesta.status_code == 200
