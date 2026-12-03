@@ -2,8 +2,10 @@
 
 from datetime import datetime
 
-from sqlalchemy import JSON, Column
+from sqlalchemy import JSON, Column, DateTime
 from sqlmodel import Field, SQLModel
+
+from app.servicios.fechas import ahora_colombia
 
 
 class Clase(SQLModel, table=True):
@@ -41,4 +43,10 @@ class Intento(SQLModel, table=True):
     aciertos: int
     total: int
     duracion_segundos: int
-    fecha: datetime = Field(default_factory=datetime.utcnow)
+    fecha: datetime = Field(default_factory=ahora_colombia, sa_column=Column(DateTime))
+
+
+class Docente(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    usuario: str = Field(unique=True)
+    hash_contrasena: str

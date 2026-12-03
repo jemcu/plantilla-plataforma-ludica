@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block titulo %}Entrar - Plataforma lúdica{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <header class="encabezado">
+    <div class="logo" aria-hidden="true">★</div>
+    <h1>Entrar a tu clase</h1>
+    <p class="subtitulo">Escribe el código que te dio tu docente</p>
+  </header>
+
+  <section class="tarjeta">
+    {% if error %}
+    <p class="aviso-error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="/entrar" class="formulario">
+      <label for="codigo" class="etiqueta">Código de la clase</label>
+      <input
+        id="codigo"
+        name="codigo"
+        type="text"
+        class="entrada"
+        placeholder="Ej: LOG123"
+        maxlength="6"
+        required
+        autocomplete="off"
+        style="text-transform: uppercase;"
+      >
+      <button type="submit" class="boton boton-principal">Buscar mi clase</button>
+    </form>
+  </section>
+
+  <nav class="enlaces">
+    <a class="boton" href="/">Volver al inicio</a>
+  </nav>
+</main>
+{% endblock %}

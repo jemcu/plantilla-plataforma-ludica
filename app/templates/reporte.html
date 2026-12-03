@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block titulo %}Reporte de progreso - Plataforma lúdica{% endblock %}
+
+{% block contenido %}
+<main class="contenedor contenedor-reporte">
+  <header class="encabezado">
+    <h1>Progreso del curso</h1>
+    <p class="subtitulo">Resumen de intentos y tiempo de juego por niño</p>
+  </header>
+
+  <section class="tarjeta">
+    <form method="get" action="/docente/reporte" class="buscador-reporte">
+      <div>
+        <label for="alias" class="etiqueta">Buscar por alias</label>
+        <input
+          id="alias"
+          name="alias"
+          type="search"
+          class="entrada"
+          value="{{ alias }}"
+          placeholder="Escribe parte del alias"
+        >
+      </div>
+      <button type="submit" class="boton boton-principal">Buscar</button>
+    </form>
+
+    <div class="tabla-reporte-contenedor">
+      <table class="tabla-reporte">
+        <thead>
+          <tr>
+            <th scope="col">Niño</th>
+            <th scope="col">Intentos</th>
+            <th scope="col">Actividades completadas</th>
+            <th scope="col">Tiempo de juego</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for fila in reporte %}
+          <tr>
+            <td>
+              <span class="perfil-reporte">
+                <img
+                  src="/static/avatares/{{ fila.avatar }}.svg"
+                  alt=""
+                  width="36"
+                  height="36"
+                >
+                {{ fila.alias }}
+              </span>
+            </td>
+            <td>{{ fila.intentos }}</td>
+            <td>{{ fila.actividades_completadas }}</td>
+            <td>{{ "%.1f"|format(fila.tiempo_juego_segundos / 60) }} min</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="4">No hay niños que coincidan con la búsqueda.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <form method="post" action="/docente/salir" class="enlaces">
+    <button type="submit" class="boton">Salir</button>
+  </form>
+</main>
+{% endblock %}

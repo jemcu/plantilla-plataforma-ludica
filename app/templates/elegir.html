@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block titulo %}Elige tu alias y avatar - Plataforma lúdica{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <header class="encabezado">
+    <h1>Clase {{ codigo }}</h1>
+    <p class="subtitulo">Elige tu alias y tu avatar favorito para empezar</p>
+  </header>
+
+  <section class="tarjeta">
+    {% if error %}
+    <p class="aviso-error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="/entrar/{{ codigo }}" class="formulario">
+      <fieldset class="grupo-campo">
+        <legend class="etiqueta">1. ¿Quién eres?</legend>
+        <div class="lista-opciones">
+          {% for nino in ninos %}
+          <label class="opcion-tarjeta">
+            <input type="radio" name="nino_id" value="{{ nino.id }}" required>
+            <span>{{ nino.alias }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo-campo">
+        <legend class="etiqueta">2. Elige tu avatar</legend>
+        <div class="rejilla-avatares">
+          {% for avatar in avatares %}
+          <label class="opcion-avatar">
+            <input type="radio" name="avatar" value="{{ avatar }}" required>
+            <img src="/static/avatares/{{ avatar }}.svg" alt="{{ avatar }}" width="56" height="56">
+            <span>{{ avatar | capitalize }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <button type="submit" class="boton boton-principal">¡Vamos a jugar!</button>
+    </form>
+  </section>
+
+  <nav class="enlaces">
+    <a class="boton" href="/entrar">Cambiar código de clase</a>
+  </nav>
+</main>
+{% endblock %}
