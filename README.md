@@ -73,6 +73,13 @@ para el repositorio pasan.
 La dirección configurada en `app/proyecto.py` es
 [`https://plataforma-ludica-tgcf.onrender.com/`](https://plataforma-ludica-tgcf.onrender.com/).
 
+## Instalar en el teléfono
+
+En Android, abre la aplicación en Chrome o Edge y pulsa **Instalar la aplicación**. Si el navegador
+no ofrece el aviso automático, el botón muestra cómo instalarla desde el menú del navegador.
+En iPhone o iPad, abre el sitio en Safari, pulsa **Compartir** y luego **Agregar a pantalla de
+inicio**; iOS no permite que una página web abra directamente ese aviso.
+
 ## Limitaciones conocidas
 
 - En la configuración actual, Render usa SQLite en el sistema de archivos temporal del servicio;

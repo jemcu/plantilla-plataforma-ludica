@@ -1,5 +1,7 @@
 """Pruebas de ejemplo de la plantilla."""
 
+from html.parser import HTMLParser
+
 from fastapi.testclient import TestClient
 
 from app import proyecto
@@ -8,12 +10,32 @@ from app.main import app
 cliente = TestClient(app)
 
 
+class _BotonInstalarParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.visible = False
+
+    def handle_starttag(self, tag, attrs):
+        atributos = dict(attrs)
+        if tag == "button" and atributos.get("id") == "boton-instalar":
+            self.visible = "hidden" not in atributos
+
+
 def test_inicio_muestra_los_datos_del_proyecto():
     respuesta = cliente.get("/")
     assert respuesta.status_code == 200
     assert proyecto.APRENDIZ in respuesta.text
     assert proyecto.CURSO in respuesta.text
     assert proyecto.MECANICA in respuesta.text
+
+
+def test_boton_instalar_esta_disponible_desde_el_inicio():
+    respuesta = cliente.get("/")
+    parser = _BotonInstalarParser()
+    parser.feed(respuesta.text)
+
+    assert parser.visible
+    assert 'id="ayuda-instalacion"' in respuesta.text
 
 
 def test_salud_responde_funcionando():
